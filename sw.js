@@ -8,7 +8,7 @@
 // Αν ποτέ χρειαστεί να απενεργοποιηθεί: αρκεί ένα sw.js που κάνει
 // self.registration.unregister() και καθαρίζει τα caches.
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'on-pages-' + VERSION;
 const FONTS = 'on-fonts-v1';
 const PRECACHE = [
