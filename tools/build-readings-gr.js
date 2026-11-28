@@ -45,7 +45,8 @@ function greekNum(s) {
   return [...s].reduce((a, c) => a + (NUM[c] || 0), 0) || null;
 }
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', rsquo: '’', lsquo: '‘' };
-const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&(#\d+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : ENT[e.toLowerCase()] ?? m)).replace(/\s+/g, ' ').trim();
+// (το κομμάτι της σελίδας μπορεί να κόβεται μέσα σε ετικέτα, π.χ. «… αὐτοῖς. <div»: η μισή ετικέτα στο τέλος φεύγει)
+const text = h => h.replace(/<[^>]+>/g, ' ').replace(/<[^>]*$/, '').replace(/&(#\d+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : ENT[e.toLowerCase()] ?? m)).replace(/\s+/g, ' ').trim();
 
 // Μία ενότητα (αρχαίο κείμενο μιας καρτέλας): τίτλοι «ΒΙΒΛΙΟ ΚΕΦ´ στίχοι» και στίχοι <sup>Ν</sup>.
 // Μπορεί να συνθέτει περικοπές από περισσότερα βιβλία (π.χ. το Ευαγγέλιο της Μεγάλης Πέμπτης).
