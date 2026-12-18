@@ -41,7 +41,9 @@
       ],
       "padBefore": 1,
       "padAfter": 2,
-      "skip": []
+      "skip": [
+        "2026-12-24"
+      ]
     },
     {
       "id": "rmxt8syvfrdj",
